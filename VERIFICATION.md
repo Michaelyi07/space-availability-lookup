@@ -14,7 +14,7 @@ python -m pytest tests/ -v
 Raw tail (full log in `evidence/pytest_full_output.txt`):
 
 ```
-============================= 27 passed in 0.20s ==============================
+============================= 30 passed in 0.15s ==============================
 ```
 
 ## Acceptance criteria mapping
@@ -30,12 +30,14 @@ Raw tail (full log in `evidence/pytest_full_output.txt`):
 
 | Mutation | Test that went red |
 |---|---|
-| Removed the `reason` field from an empty result | `tests/test_empty_reasons.py::test_capacity_insufficient_returns_empty_with_reason` |
-| Allowed 15-day date_range | `tests/test_param_validation.py::test_range_over_14_days_rejected_with_zero_downstream` |
+| Removed the `reason` field from an empty result |
+| Feature-mismatch empty result mislabeled `capacity_insufficient` | `tests/test_empty_reasons.py::test_feature_mismatch_reason_is_explainable` |
+| Microsecond in `time_range` bypassed slot alignment | `tests/test_empty_reasons.py::test_time_range_microsecond_bypass_rejected` | `tests/test_empty_reasons.py::test_capacity_insufficient_returns_empty_with_reason` |
+| (3rd) Injected `price_cents` into workstation response | `tests/test_param_validation.py::test_range_over_14_days_rejected_with_zero_downstream` |
 | Injected a `price_cents` field into the workstation response | `tests/test_no_pricing.py::test_no_price_keys_or_symbols_in_serialized_results` |
 
 Each mutation was applied, the targeted test failed, then the change was
-reverted and the full suite re-run green (27 passed).
+reverted and the full suite re-run green (30 passed).
 
 ## Scope coverage
 

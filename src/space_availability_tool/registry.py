@@ -19,11 +19,11 @@ TOOL_REGISTRY: dict[str, dict] = {
 }
 
 INVALID_ARGS = "INVALID_ARGS"
-_downstream_calls: list[str] = []  # spy: records every downstream stub invocation
+_downstream_calls: list[tuple] = []  # spy: records every downstream stub invocation (name, args)
 
 
-def record_downstream(name: str) -> None:
-    _downstream_calls.append(name)
+def record_downstream(name: str, *args) -> None:
+    _downstream_calls.append((name, args))
 
 
 def execute(tool_name: str, args: dict) -> dict:

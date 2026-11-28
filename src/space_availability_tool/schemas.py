@@ -39,7 +39,9 @@ class LookupArgs(BaseModel):
         if v is None:
             return v
         start, end = v
-        if (start.minute % 30 or start.second) or (end.minute % 30 or end.second):
+        if (start.minute % 30 or start.second or start.microsecond) or (
+            end.minute % 30 or end.second or end.microsecond
+        ):
             raise ValueError("time_range must align to 30-minute slots")
         if start >= end:
             raise ValueError("time_range start must be before end")

@@ -76,8 +76,8 @@ def test_site_default_from_iam():
     r = registry.execute(TOOL, _args(min_capacity=25))
     assert r["status"] == "ok"
     assert r["data"]["reason"] == "capacity_insufficient"  # site-a max capacity is 20
-    # default site came from S2-IAM stub (site-demo-0001)
-    assert any(c == "space_stub.list_rooms" for c in registry._downstream_calls)
+    # default site came from S2-IAM stub: the stub was called with the IAM site id
+    assert ("space_stub.list_rooms", ("site-demo-0001",)) in registry._downstream_calls
 
 
 def test_unknown_feature_rejected():

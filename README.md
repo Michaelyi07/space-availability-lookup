@@ -54,4 +54,10 @@ the ticket's "interface stub first" convention. Fictional baseline date is
 | S2-SPACE (space & lease) | `stubs/space_stub.py` (`list_rooms`, `busy_slots`, `free_slots`, `workstation_summary`, `private_office_summary`) | Replace with real S2-SPACE housing + occupancy API; signatures are the contract |
 | S2-IAM (identity) | `stubs/iam_stub.py` (`get_current_site`) | Replace with real S2-IAM site resolution |
 
+Response semantics note: for workstations/private offices the query `date` is
+context only — 可入驻日期 (earliest move-in) is a listing attribute, independent
+of the queried date; meeting-room slots are date-dependent. Stub payloads are
+minimal on purpose; the real field contract lands with the S2-SPACE ticket and
+the README integration table stays the single connection point.
+
 Fictional data only: sites 示例空间一号站/二号站 (site-demo-0001/0002), rooms 会议室 A/B/大会议室/董事会室/路演厅/洽谈室/多功能厅/视频会议室, person 张三（虚构）. No client name; no real personal or enterprise information.

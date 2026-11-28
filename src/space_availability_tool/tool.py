@@ -13,6 +13,7 @@ from .stubs import iam_stub, space_stub
 PRICE_QUESTION_ANSWER = "价格以报价单为准，可通过招商 AI 起草报价单。"
 REASON_CAPACITY = "capacity_insufficient"
 REASON_NO_FREE_SLOTS = "no_free_slots"
+REASON_NO_FEATURE = "no_matching_features"
 MAX_ROOMS = 10
 
 
@@ -34,7 +35,7 @@ def lookup(args: LookupArgs) -> dict:
 def _lookup_rooms(args: LookupArgs, site_id: str) -> dict:
     from .registry import record_downstream
 
-    record_downstream("space_stub.list_rooms")
+    record_downstream("space_stub.list_rooms", site_id)
     rooms = space_stub.list_rooms(site_id)
     cap = args.min_capacity
     if cap is not None:
@@ -42,8 +43,14 @@ def _lookup_rooms(args: LookupArgs, site_id: str) -> dict:
     for f in args.features or []:
         rooms = [r for r in rooms if f in r["features"]]
     if not rooms:
+        # distinguish explainable reasons: capacity vs feature mismatch
+        cap_only = [
+            r for r in space_stub.list_rooms(site_id)
+            if cap is None or r["capacity"] >= cap
+        ]
+        reason = REASON_NO_FEATURE if args.features and cap_only else REASON_CAPACITY
         return {"kind": args.kind, "date": [d.isoformat() for d in args.days],
-                "rooms": [], "reason": REASON_CAPACITY}
+                "rooms": [], "reason": reason}
 
     window = args.time_range  # validated required for rooms
     day_slots: dict[str, dict] = {}
@@ -80,7 +87,7 @@ def _lookup_rooms(args: LookupArgs, site_id: str) -> dict:
 def _lookup_workstations(args: LookupArgs, site_id: str) -> dict:
     from .registry import record_downstream
 
-    record_downstream("space_stub.workstation_summary")
+    record_downstream("space_stub.workstation_summary", site_id)
     summary = space_stub.workstation_summary(site_id)
     if not summary or summary[0].get("available_count", 0) == 0:
         return {"kind": args.kind, "date": [d.isoformat() for d in args.days],
@@ -102,7 +109,7 @@ def _lookup_workstations(args: LookupArgs, site_id: str) -> dict:
 def _lookup_offices(args: LookupArgs, site_id: str) -> dict:
     from .registry import record_downstream
 
-    record_downstream("space_stub.private_office_summary")
+    record_downstream("space_stub.private_office_summary", site_id)
     summary = space_stub.private_office_summary(site_id)
     if not summary or summary[0].get("available_count", 0) == 0:
         return {"kind": args.kind, "date": [d.isoformat() for d in args.days],
