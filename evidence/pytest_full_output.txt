@@ -1,0 +1,38 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- <local-python-root>\binaries\python\versions\3.13.12\python.exe
+cachedir: .pytest_cache
+rootdir: <repo-root>
+configfile: pytest.ini
+plugins: anyio-4.16.0, platformdirs-4.14.5, asyncio-1.5.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 27 items
+
+tests/test_empty_reasons.py::test_capacity_insufficient_returns_empty_with_reason PASSED [  3%]
+tests/test_empty_reasons.py::test_no_free_slots_returns_empty_with_reason PASSED [  7%]
+tests/test_empty_reasons.py::test_workstation_capacity_insufficient_reason PASSED [ 11%]
+tests/test_empty_reasons.py::test_mixed_case_partial_match_excludes_below_capacity PASSED [ 14%]
+tests/test_no_pricing.py::test_no_price_keys_or_symbols_in_serialized_results PASSED [ 18%]
+tests/test_no_pricing.py::test_price_question_returns_fixed_line_and_empty_results PASSED [ 22%]
+tests/test_no_pricing.py::test_notice_branch_never_enters_result_payloads PASSED [ 25%]
+tests/test_param_validation.py::test_range_over_14_days_rejected_with_zero_downstream PASSED [ 29%]
+tests/test_param_validation.py::test_exactly_14_days_passes PASSED       [ 33%]
+tests/test_param_validation.py::test_start_after_end_rejected PASSED     [ 37%]
+tests/test_param_validation.py::test_past_date_rejected PASSED           [ 40%]
+tests/test_param_validation.py::test_date_and_range_mutually_exclusive PASSED [ 44%]
+tests/test_param_validation.py::test_kind_enum_rejected PASSED           [ 48%]
+tests/test_param_validation.py::test_min_capacity_bounds PASSED          [ 51%]
+tests/test_param_validation.py::test_time_range_required_for_rooms PASSED [ 55%]
+tests/test_param_validation.py::test_time_range_rejected_for_non_rooms PASSED [ 59%]
+tests/test_param_validation.py::test_time_range_30min_alignment PASSED   [ 62%]
+tests/test_param_validation.py::test_site_default_from_iam PASSED        [ 66%]
+tests/test_param_validation.py::test_unknown_feature_rejected PASSED     [ 70%]
+tests/test_qa8.py::test_qa1_meeting_room_12p_next_tuesday_afternoon PASSED [ 74%]
+tests/test_qa8.py::test_qa2_free_desks_on_3rd_floor PASSED               [ 77%]
+tests/test_qa8.py::test_qa3_feature_filter_video_conference PASSED       [ 81%]
+tests/test_qa8.py::test_qa4_date_range_spanning_a_weekend PASSED         [ 85%]
+tests/test_qa8.py::test_qa5_private_office_area_range PASSED             [ 88%]
+tests/test_qa8.py::test_qa6_capacity_insufficient_reason PASSED          [ 92%]
+tests/test_qa8.py::test_qa7_no_free_slots_reason PASSED                  [ 96%]
+tests/test_qa8.py::test_qa8_price_question_refusal PASSED                [100%]
+
+============================= 27 passed in 0.20s ==============================
