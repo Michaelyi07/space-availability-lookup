@@ -2,8 +2,11 @@
 
 Environment: Windows, Python 3.13.14 (`sys.version`), pytest 9.2.0, pydantic 2.14.4.
 No database required (S2-SPACE / S2-IAM are in-memory interface stubs per the
-ticket convention "接口桩或 mock 先行"). Fictional baseline date:
-`SPACE_TOOL_TODAY=2026-11-30` (Monday) — all fixtures deterministic.
+ticket convention "接口桩或 mock 先行"). Determinism: the fictional calendar
+anchor `SPACE_TOOL_TODAY=2026-11-30` (Monday) is fictional platform data — the
+real system clock is never read; the past-date validation, the seeded occupancy
+and every fixture are computed relative to this anchor only, so the suite gives
+identical results on any machine and any run date.
 
 ## Command and raw output
 

@@ -44,8 +44,16 @@ python -m pytest tests/ -q
 ```
 
 No database needed: the space and identity interfaces are in-memory stubs per
-the ticket's "interface stub first" convention. Fictional baseline date is
-`SPACE_TOOL_TODAY` (default 2026-11-30, Monday) so fixtures are deterministic.
+the ticket's "interface stub first" convention.
+
+Determinism note: the tool runs on a fictional calendar anchored at
+`SPACE_TOOL_TODAY` (default 2026-11-30, Monday). Everything date-related —
+the past-date validation, the seeded occupancy pattern, the "next Tuesday"
+fixtures — is computed relative to this anchor only. The real system clock is
+never read. The anchor is fictional platform data (this is a fictional
+platform's stub data), so the test suite produces byte-identical results on
+any machine and any run date; 2026-11-30 is a fictional anchor, not the
+delivery date.
 
 ## Integration points (stubs per the ticket brief)
 

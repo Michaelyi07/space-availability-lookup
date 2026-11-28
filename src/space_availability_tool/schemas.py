@@ -12,7 +12,12 @@ KIND = Literal["meeting_room", "workstation", "private_office"]
 
 
 def today() -> dt.date:
-    """Fictional 'today' baseline (stable for fixtures); overridable via env."""
+    """Fictional calendar anchor of the stub platform (not the real clock).
+
+    All date logic (past-date validation, occupancy seed, fixtures) is computed
+    relative to this anchor; it never changes with the machine date, so the
+    suite is deterministic on any run date.
+    """
     raw = os.environ.get("SPACE_TOOL_TODAY", "2026-11-30")
     return dt.date.fromisoformat(raw)
 
